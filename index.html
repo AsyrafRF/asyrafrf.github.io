@@ -1,0 +1,1645 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Asyraf Rais Fadhil — Academic Tech Folio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- Iconify Web Component -->
+  <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
+  <style>
+    :root {
+      --bg-desk: #e5e9f0;
+      --bg-paper: #fbfcfd;
+      --bg-paper-alt: #f3f6fa;
+      --bg-elevated: #ffffff;
+      --ink-primary: #0f172a;
+      --ink-secondary: #334155;
+      --ink-muted: #64748b;
+      --accent: #1e3c72;
+      --accent-2: #0284c7;
+      --accent-soft: rgba(30, 60, 114, 0.08);
+      --border: rgba(15, 23, 42, 0.11);
+      --spine-shadow: inset -18px 0 26px -18px rgba(15, 23, 42, 0.14), inset 18px 0 26px -18px rgba(15, 23, 42, 0.08);
+      --card-shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.12);
+      --grid-line: rgba(30, 60, 114, 0.045);
+      --badge-bg: #eef4ff;
+      --badge-ink: #1e3c72;
+      --success: #059669;
+    }
+
+    [data-theme="dark"] {
+      --bg-desk: #070b14;
+      --bg-paper: #0d1424;
+      --bg-paper-alt: #121c31;
+      --bg-elevated: #16223b;
+      --ink-primary: #f1f5f9;
+      --ink-secondary: #cbd5e1;
+      --ink-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --border: rgba(226, 232, 240, 0.11);
+      --spine-shadow: inset -20px 0 30px -18px rgba(0, 0, 0, 0.55), inset 20px 0 30px -18px rgba(0, 0, 0, 0.35);
+      --card-shadow: 0 14px 34px -12px rgba(0, 0, 0, 0.55);
+      --grid-line: rgba(56, 189, 248, 0.05);
+      --badge-bg: rgba(56, 189, 248, 0.14);
+      --badge-ink: #7dd3fc;
+      --success: #34d399;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--bg-desk);
+      color: var(--ink-primary);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      transition: background-color 0.4s ease, color 0.3s ease;
+      user-select: none;
+    }
+
+    iconify-icon {
+      display: inline-block;
+      vertical-align: middle;
+    }
+
+    .font-serif-acad {
+      font-family: 'Newsreader', Georgia, serif;
+    }
+
+    .font-mono-tech {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Top Academic Bar */
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 60px;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      background: color-mix(in srgb, var(--bg-paper) 82%, transparent);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--bg-paper-alt);
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .nav-tab {
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .nav-tab:hover {
+      color: var(--ink-primary);
+    }
+
+    .nav-tab.active {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 4px 12px color-mix(in srgb, var(--accent) 35%, transparent);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon-btn {
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--ink-primary);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--accent);
+    }
+
+    /* Horizontal Book Stage */
+    .book-viewport {
+      position: relative;
+      width: 100vw;
+      height: calc(100vh - 60px);
+      margin-top: 60px;
+      perspective: 2200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 28px 68px;
+      cursor: grab;
+    }
+
+    .book-viewport.dragging {
+      cursor: grabbing;
+    }
+
+    .book-shell {
+      position: relative;
+      width: 100%;
+      max-width: 1320px;
+      height: 100%;
+      display: flex;
+      border-radius: 18px;
+      background: var(--bg-paper);
+      border: 1px solid var(--border);
+      box-shadow: 0 25px 60px -15px rgba(2, 6, 23, 0.24), var(--spine-shadow);
+      overflow: hidden;
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+    }
+
+    .book-shell::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 28px 28px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .book-spine {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 36px;
+      transform: translateX(-50%);
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(15, 23, 42, 0.06) 35%,
+        rgba(15, 23, 42, 0.14) 50%,
+        rgba(15, 23, 42, 0.06) 65%,
+        transparent 100%
+      );
+      pointer-events: none;
+      z-index: 12;
+    }
+
+    [data-theme="dark"] .book-spine {
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(0, 0, 0, 0.28) 35%,
+        rgba(0, 0, 0, 0.55) 50%,
+        rgba(0, 0, 0, 0.28) 65%,
+        transparent 100%
+      );
+    }
+
+    /* Page Flip Animation Overlay */
+    .flip-leaf {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 50%;
+      z-index: 25;
+      pointer-events: none;
+      transform-style: preserve-3d;
+      opacity: 0;
+    }
+
+    .flip-leaf.flip-next {
+      right: 0;
+      transform-origin: left center;
+      background: linear-gradient(90deg, rgba(15, 23, 42, 0.16), var(--bg-paper-alt) 14%, var(--bg-paper));
+      box-shadow: -12px 0 28px rgba(0, 0, 0, 0.18);
+      animation: pageFlipForward 0.62s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .flip-leaf.flip-prev {
+      left: 0;
+      transform-origin: right center;
+      background: linear-gradient(-90deg, rgba(15, 23, 42, 0.16), var(--bg-paper-alt) 14%, var(--bg-paper));
+      box-shadow: 12px 0 28px rgba(0, 0, 0, 0.18);
+      animation: pageFlipBackward 0.62s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes pageFlipForward {
+      0% { opacity: 0.92; transform: rotateY(0deg); }
+      100% { opacity: 0; transform: rotateY(-145deg); }
+    }
+
+    @keyframes pageFlipBackward {
+      0% { opacity: 0.92; transform: rotateY(0deg); }
+      100% { opacity: 0; transform: rotateY(145deg); }
+    }
+
+    .spreads-track {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      transform: translateX(0%);
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+      z-index: 3;
+    }
+
+    .spread {
+      flex: 0 0 100%;
+      width: 100%;
+      height: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      overflow: hidden;
+    }
+
+    .page {
+      position: relative;
+      height: 100%;
+      padding: 26px 34px 46px;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border) transparent;
+    }
+
+    .page.left-page {
+      border-right: 1px solid var(--border);
+    }
+
+    .page.right-page {
+      background: linear-gradient(180deg, var(--bg-paper) 0%, var(--bg-paper-alt) 100%);
+    }
+
+    .page-header-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--ink-muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding-bottom: 9px;
+      margin-bottom: 13px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .page-footer-num {
+      position: absolute;
+      bottom: 14px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+    }
+
+    .left-page .page-footer-num { left: 34px; }
+    .right-page .page-footer-num { right: 34px; }
+
+    .chapter-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.71rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 5px;
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    h1.hero-title {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: clamp(1.85rem, 2.8vw, 2.65rem);
+      line-height: 1.08;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    h2.sec-title {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: clamp(1.32rem, 1.85vw, 1.72rem);
+      line-height: 1.15;
+      font-weight: 700;
+      margin-bottom: 7px;
+    }
+
+    .lead-copy {
+      color: var(--ink-secondary);
+      font-size: 0.87rem;
+      line-height: 1.52;
+      margin-bottom: 11px;
+    }
+
+    /* Profile Card */
+    .profile-hero {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 13px 15px;
+      border-radius: 16px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      box-shadow: var(--card-shadow);
+      margin-bottom: 12px;
+    }
+
+    .avatar-ring {
+      position: relative;
+      width: 84px;
+      height: 84px;
+      flex-shrink: 0;
+      border-radius: 20px;
+      padding: 3px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      animation: floatSlow 4.5s ease-in-out infinite;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .avatar-ring img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 17px;
+      display: block;
+      background: var(--bg-paper-alt);
+    }
+
+    .live-dot {
+      position: absolute;
+      bottom: -3px;
+      right: -3px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--success);
+      border: 3px solid var(--bg-elevated);
+    }
+
+    .typing-line {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--accent);
+      font-weight: 600;
+      min-height: 1.3em;
+      margin-top: 3px;
+    }
+
+    .caret {
+      display: inline-block;
+      width: 8px;
+      height: 1em;
+      background: var(--accent);
+      vertical-align: -2px;
+      margin-left: 2px;
+      animation: blink 0.9s steps(1) infinite;
+    }
+
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+
+    /* Badges & Chips */
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 11px;
+    }
+
+    .tech-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--badge-bg);
+      color: var(--badge-ink);
+      border: 1px solid color-mix(in srgb, var(--accent) 18%, transparent);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.2s ease;
+    }
+
+    .tech-badge:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Academic Info List */
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-bottom: 11px;
+    }
+
+    .meta-item {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+    }
+
+    .meta-icon-box {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      background: var(--accent-soft);
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .meta-item strong {
+      display: block;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+      margin-bottom: 1px;
+    }
+
+    .meta-item a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .meta-item a:hover {
+      text-decoration: underline;
+    }
+
+    /* Interactive Skill Filter & Cards */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 9px;
+    }
+
+    .filter-pill {
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--ink-secondary);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.69rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.2s ease;
+    }
+
+    .filter-pill.active, .filter-pill:hover {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .stack-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(122px, 1fr));
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+
+    .stack-card {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 9px;
+      border-radius: 10px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+      cursor: default;
+    }
+
+    .stack-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+      box-shadow: var(--card-shadow);
+    }
+
+    .stack-card.hidden-item {
+      display: none;
+    }
+
+    .stack-icon {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: var(--bg-paper-alt);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .stack-name {
+      font-weight: 700;
+      font-size: 0.77rem;
+      line-height: 1.2;
+    }
+
+    .stack-cat {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.61rem;
+      color: var(--ink-muted);
+      margin-top: 1px;
+    }
+
+    /* GitHub Stats, Trophies, Contribution Graph & Achievements */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .kpi-box {
+      padding: 9px;
+      border-radius: 11px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .kpi-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .kpi-label {
+      font-size: 0.68rem;
+      color: var(--ink-muted);
+      margin-top: 2px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .lang-bar {
+      height: 8px;
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+      background: var(--bg-paper-alt);
+      border: 1px solid var(--border);
+      margin-bottom: 7px;
+    }
+
+    .lang-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      margin-bottom: 10px;
+    }
+
+    .lang-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 4px;
+    }
+
+    .gh-embed-card {
+      padding: 10px;
+      border-radius: 12px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+
+    .gh-embed-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--ink-muted);
+    }
+
+    .gh-embed-img {
+      width: 100%;
+      max-height: 115px;
+      object-fit: contain;
+      border-radius: 8px;
+      display: block;
+      transition: filter 0.3s ease;
+    }
+
+    [data-theme="dark"] .gh-graph-img {
+      filter: invert(0.92) hue-rotate(180deg) brightness(0.95);
+    }
+
+    .achievement-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 13px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      border: 1px solid color-mix(in srgb, var(--accent) 26%, transparent);
+      margin-bottom: 10px;
+      text-decoration: none;
+      color: var(--ink-primary);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .achievement-banner:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+
+    .repo-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+
+    .repo-card {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      padding: 9px 12px;
+      border-radius: 11px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .repo-card:hover {
+      transform: translateX(4px);
+      border-color: var(--accent);
+    }
+
+    .repo-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 2px;
+    }
+
+    .repo-name {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 600;
+      font-size: 0.8rem;
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .repo-desc {
+      font-size: 0.75rem;
+      color: var(--ink-secondary);
+      line-height: 1.38;
+      margin-bottom: 4px;
+    }
+
+    .repo-meta {
+      display: flex;
+      gap: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.67rem;
+      color: var(--ink-muted);
+    }
+
+    /* Quote & Social Grid */
+    .quote-box {
+      padding: 12px 15px;
+      border-radius: 13px;
+      border-left: 4px solid var(--accent);
+      background: var(--bg-elevated);
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+
+    .quote-box p {
+      font-family: 'Newsreader', Georgia, serif;
+      font-style: italic;
+      font-size: 0.94rem;
+      line-height: 1.45;
+      margin-bottom: 3px;
+    }
+
+    .quote-box span {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--ink-muted);
+    }
+
+    .social-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+      margin-bottom: 10px;
+    }
+
+    .social-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: 11px;
+      text-decoration: none;
+      color: var(--ink-primary);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      font-weight: 600;
+      font-size: 0.8rem;
+      transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .social-link:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .social-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Bottom Book Navigation Dock */
+    .book-dock {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--bg-elevated) 88%, transparent);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      box-shadow: 0 12px 28px rgba(2, 6, 23, 0.18);
+    }
+
+    .page-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg-paper-alt);
+      color: var(--ink-primary);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: all 0.2s ease;
+    }
+
+    .page-btn:hover:not(:disabled) {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+      transform: scale(1.06);
+    }
+
+    .page-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .spread-dots {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .spread-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      border: none;
+      background: var(--ink-muted);
+      opacity: 0.35;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .spread-dot.active {
+      width: 24px;
+      opacity: 1;
+      background: var(--accent);
+    }
+
+    .book-status-text {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+    }
+
+    @media (max-width: 900px) {
+      .nav-tabs, .book-spine { display: none; }
+      .spread { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; }
+      .page.left-page { border-right: none; border-bottom: 1px solid var(--border); }
+      .page { padding: 20px 20px 34px; }
+      .social-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="brand-mark">
+      <span class="brand-code">
+        <iconify-icon icon="lucide:book-open-check" width="14"></iconify-icon>
+        TRPL-7A // FOLIO
+      </span>
+      <span>Asyraf Rais Fadhil</span>
+    </div>
+
+    <nav class="nav-tabs" aria-label="Chapter Navigation">
+      <button class="nav-tab active" data-spread="0">I. Profil &amp; Akademik</button>
+      <button class="nav-tab" data-spread="1">II. Stack &amp; GitHub Live</button>
+      <button class="nav-tab" data-spread="2">III. Graph, Trophies &amp; Kontak</button>
+    </nav>
+
+    <div class="topbar-actions">
+      <button class="icon-btn" id="syncGitHubBtn" title="Sinkronkan ulang data dari GitHub API">
+        <iconify-icon id="syncIcon" icon="lucide:refresh-cw" width="15"></iconify-icon>
+        <span id="syncLabel">GitHub Sync</span>
+      </button>
+      <button class="icon-btn" id="themeToggle" title="Ganti Light / Dark Mode">
+        <iconify-icon id="themeIcon" icon="lucide:moon" width="15"></iconify-icon>
+        <span id="themeText">Dark</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Horizontal Book Stage -->
+  <main class="book-viewport" id="bookViewport" aria-label="Horizontal Book Folio">
+    <div class="book-shell" id="bookShell">
+      <div class="book-spine" aria-hidden="true"></div>
+
+      <div class="spreads-track" id="spreadsTrack">
+        <!-- SPREAD 1: Pages 1 & 2 -->
+        <section class="spread" data-spread-index="0">
+          <article class="page left-page">
+            <div class="page-header-meta">
+              <span>Bab I · Monograf Mahasiswa</span>
+              <span id="ghLoginBadge">@AsyrafRF</span>
+            </div>
+
+            <div class="profile-hero">
+              <div class="avatar-ring">
+                <img
+                  src="https://github.com/asyrafrf.png"
+                  alt="Foto Profil Asyraf Rais Fadhil"
+                  onerror="this.src='https://github.com/AsyrafRF.png'"
+                />
+                <span class="live-dot" title="Active Software Engineering Student"></span>
+              </div>
+              <div>
+                <div class="chapter-kicker">
+                  <iconify-icon icon="lucide:terminal" width="14"></iconify-icon>
+                  Informatics &amp; Software Engineering
+                </div>
+                <h1 class="hero-title" id="ghName">Asyraf Rais Fadhil</h1>
+                <div class="typing-line"><span id="typingText"></span><span class="caret"></span></div>
+              </div>
+            </div>
+
+            <div class="chapter-kicker">
+              <iconify-icon icon="lucide:user-check" width="14"></iconify-icon>
+              Student Overview
+            </div>
+            <h2 class="sec-title">Ringkasan Profil &amp; Fokus</h2>
+            <p class="lead-copy" id="ghBio">
+              Mahasiswa <strong>Teknik Informatika</strong> pada Program Sarjana Terapan
+              <strong>Teknologi Rekayasa Perangkat Lunak (TRPL)</strong> di
+              <strong>Politeknik Negeri Batam</strong>. Berfokus pada pengembangan perangkat lunak
+              modern, arsitektur sistem, IoT, dan infrastruktur DevOps.
+            </p>
+
+            <div class="chapter-kicker">
+              <iconify-icon icon="lucide:badge-check" width="14"></iconify-icon>
+              Role &amp; Focus Tags
+            </div>
+            <div class="badge-row">
+              <span class="tech-badge"><iconify-icon icon="lucide:code-2" width="14"></iconify-icon> Fullstack Developer</span>
+              <span class="tech-badge"><iconify-icon icon="logos:laravel" width="14"></iconify-icon> Laravel</span>
+              <span class="tech-badge"><iconify-icon icon="lucide:git-merge" width="14"></iconify-icon> CI/CD Workflow</span>
+              <span class="tech-badge"><iconify-icon icon="lucide:rocket" width="14"></iconify-icon> Building SaaS</span>
+            </div>
+
+            <div class="chapter-kicker">
+              <iconify-icon icon="lucide:quote" width="14"></iconify-icon>
+              Guiding Principle
+            </div>
+            <div class="quote-box">
+              <p>"Coding feels like solving a mystery — understand the problem, and the solution will reveal itself."</p>
+              <span>— Asyraf Rais Fadhil · Academic &amp; Engineering Note</span>
+            </div>
+
+            <div class="page-footer-num">Hal. 01</div>
+          </article>
+
+          <article class="page right-page">
+            <div class="page-header-meta">
+              <span>Bab I · Profil Akademik &amp; Domisili</span>
+              <span>Polibatam · TRPL</span>
+            </div>
+
+            <div class="chapter-kicker">
+              <iconify-icon icon="lucide:graduation-cap" width="14"></iconify-icon>
+              Academic Credentials
+            </div>
+            <h2 class="sec-title">Afiliasi &amp; Bidang Keahlian</h2>
+            <p class="lead-copy">
+              Menempuh pendidikan vokasi rekayasa perangkat lunak dengan pendekatan praktik sistem
+              terdistribusi, aplikasi lintas platform, dan otomatisasi deployment.
+            </p>
+
+            <div class="chapter-kicker">
+              <iconify-icon icon="lucide:school" width="14"></iconify-icon>
+              Institution &amp; Location
+            </div>
+            <div class="meta-grid">
+              <div class="meta-item">
+                <div class="meta-icon-box"><iconify-icon icon="lucide:layers" width="18"></iconify-icon></div>
+                <div>
+                  <strong>Kelas &amp; Jenjang</strong>
+                  TRPL 7A Evening Class · Applied Bachelor (D4 TRPL)
+                </div>
+              </div>
+              <div class="meta-item">
+                <div class="meta-icon-box"><iconify-icon icon="lucide:university" width="18"></iconify-icon></div>
+                <div>
+                  <strong>Institusi Akademik</strong>
+                  <a href="https://if.polibatam.ac.id/teknologi-rekayasa-perangkat-lunak/" target="_blank" rel="noopener">TRPL Polibatam</a> ·
+                  <a href="https://polibatam.ac.id/" target="_blank" rel="noopener">Politeknik Negeri Batam</a>
+                </div>
+              </div>
+              <div class="meta-item">
+                <div class="meta-icon-box"><iconify-icon icon="lucide:map-pin" width="18"></iconify-icon></div>
+                <div>
+                  <strong>Lokasi Kampus &amp; Domisili</strong>
+                  <span id="ghLocation">VPA - Belian, Batam Kota, Kota Batam, Kepulauan Riau, Indonesia</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="chapter-kicker">
+              <iconify-icon icon="lucide:compass" width="14"></iconify-icon>
+              Core Domains
+            </div>
+            <div class="badge-row">
+              <span class="tech-badge"><iconify-icon icon="lucide:globe" width="14"></iconify-icon> Web Development</span>
+              <span class="tech-badge"><iconify-icon icon="lucide:smartphone" width="14"></iconify-icon> Mobile Development</span>
+              <span class="tech-badge"><iconify-icon icon="lucide:cpu" width="14"></iconify-icon> Internet of Things (IoT)</span>
+              <span class="tech-badge"><iconify-icon icon="lucide:server-cog" width="14"></iconify-icon> Server &amp; DevOps</span>
+              <span class="tech-badge"><iconify-icon icon="lucide:award" width="14"></iconify-icon> Open Source Enthusiast</span>
+            </div>
+
+            <div class="page-footer-num">Hal. 02</div>
+          </article>
+        </section>
+
+        <!-- SPREAD 2: Pages 3 & 4 -->
+        <section class="spread" data-spread-index="1">
+          <article class="page left-page">
+            <div class="page-header-meta">
+              <span>Bab II · Katalog Teknologi</span>
+              <span>Iconify Stack Index</span>
+            </div>
+
+            <div class="chapter-kicker">
+              <iconify-icon icon="lucide:wrench" width="14"></iconify-icon>
+              Engineering Toolkit
+            </div>
+            <h2 class="sec-title">Teknologi yang Digunakan</h2>
+            <p class="lead-copy">
+              Saring stack teknologi berdasarkan kategori proyek web, mobile/AI, maupun data, IoT, dan DevOps.
+            </p>
+
+            <div class="chapter-kicker">
+              <iconify-icon icon="lucide:filter" width="14"></iconify-icon>
+              Category Filter
+            </div>
+            <div class="filter-bar" id="stackFilterBar">
+              <button class="filter-pill active" data-filter="all"><iconify-icon icon="lucide:grid" width="13"></iconify-icon> Semua (21)</button>
+              <button class="filter-pill" data-filter="web"><iconify-icon icon="lucide:code" width="13"></iconify-icon> Web &amp; Backend</button>
+              <button class="filter-pill" data-filter="mobile-ai"><iconify-icon icon="lucide:brain-circuit" width="13"></iconify-icon> Mobile &amp; AI</button>
+              <button class="filter-pill" data-filter="data-devops"><iconify-icon icon="lucide:container" width="13"></iconify-icon> Data, IoT &amp; DevOps</button>
+            </div>
+
+            <div class="chapter-kicker">
+              <iconify-icon icon="lucide:cpu" width="14"></iconify-icon>
+              Technology Matrix
+            </div>
+            <div class="stack-grid" id="stackGrid"></div>
+
+            <div class="page-footer-num">Hal. 03</div>
+          </article>
+
+          <article class="page right-page">
+            <div class="page-header-meta">
+              <span>Bab II · Telemetri &amp; Repositori</span>
+              <span id="apiSourceLabel">api.github.com/users/AsyrafRF</span>
+            </div>
+
+            <div class="chapter-kicker">
+              <iconify-icon icon="lucide:bar-chart-3" width="14"></iconify-icon>
+              Live GitHub Analytics
+            </div>
+            <h2 class="sec-title">Statistik, Bahasa &amp; Repositori</h2>
+            <p class="lead-copy">
+              Metrik publik, komposisi bahasa pemrograman, serta repositori terpilih langsung dari akun <strong>@AsyrafRF</strong>.
+            </p>
+
+            <div class="kpi-grid">
+              <div class="kpi-box">
+                <div class="kpi-val" id="statRepos">--</div>
+                <div class="kpi-label"><iconify-icon icon="lucide:folder-git-2" width="13"></iconify-icon> Public Repos</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-val" id="statFollowers">--</div>
+                <div class="kpi-label"><iconify-icon icon="lucide:users" width="13"></iconify-icon> Followers</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-val" id="statStars">--</div>
+                <div class="kpi-label"><iconify-icon icon="lucide:star" width="13"></iconify-icon> Total Stars</div>
+              </div>
+            </div>
+
+            <div class="chapter-kicker">
+              <iconify-icon icon="lucide:file-code-2" width="14"></iconify-icon>
+              Most Used Languages
+            </div>
+            <div class="lang-bar" id="langBar" aria-label="Language distribution bar"></div>
+            <div class="lang-legend" id="langLegend">Memuat distribusi bahasa...</div>
+
+            <div class="chapter-kicker">
+              <iconify-icon icon="lucide:folder-code" width="14"></iconify-icon>
+              Top &amp; Recent Repositories
+            </div>
+            <div class="repo-list" id="repoList">
+              <div class="repo-card">
+                <div class="repo-top"><span class="repo-name"><iconify-icon icon="lucide:loader-2" width="15"></iconify-icon> Memuat repositori...</span></div>
+              </div>
+            </div>
+
+            <div class="chapter-kicker">
+              <iconify-icon icon="lucide:github" width="14"></iconify-icon>
+              Official GitHub Account
+            </div>
+            <div class="meta-item">
+              <div class="meta-icon-box"><iconify-icon icon="lucide:github" width="18"></iconify-icon></div>
+              <div>
+                <strong>Profil GitHub Resmi</strong>
+                <a href="https://github.com/AsyrafRF" id="ghProfileLink" rel="noopener" target="_blank">https://github.com/AsyrafRF</a>
+              </div>
+            </div>
+
+            <div class="page-footer-num">Hal. 04</div>
+          </article>
+        </section>
+
+        <!-- SPREAD 3: Pages 5 & 6 -->
+        <section class="spread" data-spread-index="2">
+          <article class="page left-page">
+            <div class="page-header-meta">
+              <span>Bab III · Aktivitas &amp; Penghargaan</span>
+              <span>@AsyrafRF</span>
+            </div>
+
+            <div class="chapter-kicker">
+              <iconify-icon icon="lucide:activity" width="14"></iconify-icon>
+              GitHub Contribution Graph
+            </div>
+            <h2 class="sec-title">Grafik Kontribusi, Trophies &amp; Badges</h2>
+            <p class="lead-copy">
+              Rekap aktivitas kontribusi kode, pencapaian trofi tema Nord, serta tautan langsung menuju badges GitHub.
+            </p>
+
+            <div class="gh-embed-card">
+              <div class="gh-embed-header">
+                <span><iconify-icon icon="lucide:calendar-days" width="13"></iconify-icon> Contribution Activity Graph</span>
+                <a href="https://github.com/AsyrafRF" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none;">GitHub ↗</a>
+              </div>
+              <img
+                class="gh-embed-img gh-graph-img"
+                src="https://ghchart.rshah.org/1e3c72/AsyrafRF"
+                alt="GitHub Contribution Graph AsyrafRF"
+                loading="lazy"
+              />
+            </div>
+
+            <div class="chapter-kicker">
+              <iconify-icon icon="lucide:trophy" width="14"></iconify-icon>
+              GitHub Trophies (Nord)
+            </div>
+            <div class="gh-embed-card">
+              <div class="gh-embed-header">
+                <span><iconify-icon icon="lucide:medal" width="13"></iconify-icon> github-trophies.vercel.app</span>
+                <span>theme=nord</span>
+              </div>
+              <img
+                class="gh-embed-img"
+                src="https://github-trophies.vercel.app/?username=AsyrafRF&theme=nord"
+                alt="GitHub Trophies AsyrafRF"
+                loading="lazy"
+              />
+            </div>
+
+            <div class="chapter-kicker">
+              <iconify-icon icon="lucide:award" width="14"></iconify-icon>
+              GitHub Achievements
+            </div>
+            <a
+              class="achievement-banner"
+              href="https://github.com/AsyrafRF?tab=achievements"
+              target="_blank"
+              rel="noopener"
+            >
+              <div style="display:flex;align-items:center;gap:10px;">
+                <iconify-icon icon="lucide:award" width="22" style="color:var(--accent)"></iconify-icon>
+                <div>
+                  <div style="font-weight:700;font-size:0.84rem;">GitHub Achievements</div>
+                  <div class="font-mono-tech" style="font-size:0.7rem;color:var(--ink-muted);">github.com/AsyrafRF?tab=achievements</div>
+                </div>
+              </div>
+              <span class="font-mono-tech" style="font-size:0.75rem;font-weight:600;color:var(--accent);">Lihat Badges ↗</span>
+            </a>
+
+            <div class="page-footer-num">Hal. 05</div>
+          </article>
+
+          <article class="page right-page">
+            <div class="page-header-meta">
+              <span>Bab III · Kontak &amp; Kolofon</span>
+              <span>Book Endpaper</span>
+            </div>
+
+            <div class="chapter-kicker">
+              <iconify-icon icon="lucide:send" width="14"></iconify-icon>
+              Correspondence &amp; Channels
+            </div>
+            <h2 class="sec-title">Terhubung &amp; Kolaborasi</h2>
+            <p class="lead-copy">
+              Terbuka untuk diskusi proyek pengembangan web/mobile, riset IoT, konfigurasi server/DevOps,
+              maupun kolaborasi akademik di lingkungan Polibatam maupun luar kampus.
+            </p>
+
+            <div class="chapter-kicker">
+              <iconify-icon icon="lucide:share-2" width="14"></iconify-icon>
+              Social Media &amp; Email
+            </div>
+            <div class="social-grid">
+              <a class="social-link" href="mailto:asrafrf@gmail.com">
+                <span class="social-left"><iconify-icon icon="logos:google-gmail" width="18"></iconify-icon> Email</span>
+                <span class="font-mono-tech" style="font-size:0.72rem;color:var(--ink-muted)">asrafrf@gmail.com</span>
+              </a>
+              <a class="social-link" href="https://www.instagram.com/trpl.4326/" target="_blank" rel="noopener">
+                <span class="social-left"><iconify-icon icon="skill-icons:instagram" width="18"></iconify-icon> Instagram</span>
+                <span class="font-mono-tech" style="font-size:0.72rem;color:var(--ink-muted)">@trpl.4326</span>
+              </a>
+              <a class="social-link" href="https://facebook.com/acak.adulan/" target="_blank" rel="noopener">
+                <span class="social-left"><iconify-icon icon="logos:facebook" width="18"></iconify-icon> Facebook</span>
+                <span class="font-mono-tech" style="font-size:0.72rem;color:var(--ink-muted)">acak.adulan</span>
+              </a>
+              <a class="social-link" href="https://x.com/acakadulan" target="_blank" rel="noopener">
+                <span class="social-left"><iconify-icon icon="ri:twitter-x-fill" width="18"></iconify-icon> X (Twitter)</span>
+                <span class="font-mono-tech" style="font-size:0.72rem;color:var(--ink-muted)">@acakadulan</span>
+              </a>
+            </div>
+
+            <div class="chapter-kicker">
+              <iconify-icon icon="lucide:book-marked" width="14"></iconify-icon>
+              Reading Guide
+            </div>
+            <div class="quote-box">
+              <p style="font-size:0.88rem;font-style:normal;">
+                <strong>Navigasi Buku Horizontal:</strong> Gunakan <em>scroll roda mouse</em>, <em>geser layar (drag/swipe)</em>,
+                tombol panah kiri/kanan pada keyboard, atau tombol halaman di bawah.
+              </p>
+              <span>Politeknik Negeri Batam · TRPL Evening Class</span>
+            </div>
+
+            <div class="page-footer-num">Hal. 06</div>
+          </article>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Bottom Book Navigation Dock -->
+  <footer class="book-dock" aria-label="Book Page Controls">
+    <button class="page-btn" id="prevSpreadBtn" title="Halaman Sebelumnya (Left Arrow)">
+      <iconify-icon icon="lucide:chevron-left" width="18"></iconify-icon>
+    </button>
+    <div class="spread-dots" id="spreadDots">
+      <button class="spread-dot active" data-spread="0" aria-label="Spread 1"></button>
+      <button class="spread-dot" data-spread="1" aria-label="Spread 2"></button>
+      <button class="spread-dot" data-spread="2" aria-label="Spread 3"></button>
+    </div>
+    <button class="page-btn" id="nextSpreadBtn" title="Halaman Berikutnya (Right Arrow)">
+      <iconify-icon icon="lucide:chevron-right" width="18"></iconify-icon>
+    </button>
+    <span class="book-status-text" id="spreadIndicator">Spread 1 / 3</span>
+  </footer>
+
+  <script>
+    // 1. Tech Stack Items with Iconify Icons
+    const techStack = [
+      { name: 'PHP', cat: 'Language · Web', group: 'web', icon: 'logos:php' },
+      { name: 'Python', cat: 'AI · Scripting', group: 'mobile-ai', icon: 'logos:python' },
+      { name: 'JavaScript', cat: 'Language · Web', group: 'web', icon: 'logos:javascript' },
+      { name: 'Dart', cat: 'Language · Mobile', group: 'mobile-ai', icon: 'logos:dart' },
+      { name: 'Laravel', cat: 'Framework · PHP', group: 'web', icon: 'logos:laravel' },
+      { name: 'Flutter', cat: 'Mobile UI', group: 'mobile-ai', icon: 'logos:flutter' },
+      { name: 'Vite', cat: 'Build Tool', group: 'web', icon: 'logos:vitejs' },
+      { name: 'Node.js', cat: 'Runtime · JS', group: 'web', icon: 'logos:nodejs-icon' },
+      { name: 'FastAPI', cat: 'Python API', group: 'web', icon: 'logos:fastapi' },
+      { name: 'PyTorch', cat: 'Deep Learning', group: 'mobile-ai', icon: 'logos:pytorch-icon' },
+      { name: 'TensorFlow', cat: 'ML Framework', group: 'mobile-ai', icon: 'logos:tensorflow' },
+      { name: 'OpenCV', cat: 'Computer Vision', group: 'mobile-ai', icon: 'logos:opencv' },
+      { name: 'MySQL', cat: 'Relational DB', group: 'data-devops', icon: 'logos:mysql-icon' },
+      { name: 'Firebase', cat: 'BaaS · Realtime', group: 'data-devops', icon: 'logos:firebase' },
+      { name: 'Supabase', cat: 'Postgres · Auth', group: 'data-devops', icon: 'logos:supabase-icon' },
+      { name: 'Linux', cat: 'OS · Server', group: 'data-devops', icon: 'logos:linux-tux' },
+      { name: 'Raspberry Pi', cat: 'Edge · IoT', group: 'data-devops', icon: 'logos:raspberry-pi' },
+      { name: 'Git', cat: 'Version Control', group: 'data-devops', icon: 'logos:git-icon' },
+      { name: 'Docker', cat: 'Container', group: 'data-devops', icon: 'logos:docker-icon' },
+      { name: 'Nginx', cat: 'Reverse Proxy', group: 'data-devops', icon: 'logos:nginx' },
+      { name: 'Cloudflare', cat: 'Edge · DNS · WAF', group: 'data-devops', icon: 'logos:cloudflare-icon' }
+    ];
+
+    const stackGrid = document.getElementById('stackGrid');
+    stackGrid.innerHTML = techStack.map(item => `
+      <div class="stack-card" data-cat="${item.group}">
+        <div class="stack-icon">
+          <iconify-icon icon="${item.icon}" width="18"></iconify-icon>
+        </div>
+        <div>
+          <div class="stack-name">${item.name}</div>
+          <div class="stack-cat">${item.cat}</div>
+        </div>
+      </div>
+    `).join('');
+
+    // 2. Theme Switcher (Light / Dark Mode)
+    const rootEl = document.documentElement;
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    const themeText = document.getElementById('themeText');
+
+    function applyTheme(theme) {
+      rootEl.setAttribute('data-theme', theme);
+      localStorage.setItem('asyraf_folio_theme', theme);
+      if (theme === 'dark') {
+        themeIcon.setAttribute('icon', 'lucide:sun');
+        themeText.textContent = 'Light';
+      } else {
+        themeIcon.setAttribute('icon', 'lucide:moon');
+        themeText.textContent = 'Dark';
+      }
+    }
+
+    applyTheme(localStorage.getItem('asyraf_folio_theme') || 'light');
+
+    themeToggle.addEventListener('click', () => {
+      const next = rootEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+    });
+
+    // 3. Typing Animation
+    const roles = [
+      'Web Developer · Laravel & Modern Web',
+      'Mobile Developer · Flutter & Dart',
+      'IoT Enthusiast · Raspberry Pi & Sensors',
+      'DevOps Learner · Docker, Linux & Nginx'
+    ];
+    let roleIdx = 0;
+    let charIdx = 0;
+    let deleting = false;
+    const typingEl = document.getElementById('typingText');
+
+    function typeLoop() {
+      const current = roles[roleIdx];
+      if (!deleting) {
+        charIdx++;
+        typingEl.textContent = current.slice(0, charIdx);
+        if (charIdx === current.length) {
+          deleting = true;
+          setTimeout(typeLoop, 1700);
+          return;
+        }
+      } else {
+        charIdx--;
+        typingEl.textContent = current.slice(0, charIdx);
+        if (charIdx === 0) {
+          deleting = false;
+          roleIdx = (roleIdx + 1) % roles.length;
+        }
+      }
+      setTimeout(typeLoop, deleting ? 36 : 68);
+    }
+    typeLoop();
+
+    // 4. Horizontal Book Flip Navigation
+    const totalSpreads = 3;
+    let currentSpread = 0;
+    const spreadsTrack = document.getElementById('spreadsTrack');
+    const bookShell = document.getElementById('bookShell');
+    const bookViewport = document.getElementById('bookViewport');
+    const prevBtn = document.getElementById('prevSpreadBtn');
+    const nextBtn = document.getElementById('nextSpreadBtn');
+    const spreadIndicator = document.getElementById('spreadIndicator');
+    const dots = document.querySelectorAll('.spread-dot');
+    const navTabs = document.querySelectorAll('.nav-tab');
+
+    function triggerFlipLeaf(direction) {
+      const leaf = document.createElement('div');
+      leaf.className = `flip-leaf ${direction === 'next' ? 'flip-next' : 'flip-prev'}`;
+      bookShell.appendChild(leaf);
+      setTimeout(() => leaf.remove(), 650);
+    }
+
+    function goToSpread(targetIndex, withFlip = true) {
+      const clamped = Math.max(0, Math.min(totalSpreads - 1, targetIndex));
+      if (clamped === currentSpread) return;
+
+      if (withFlip) {
+        triggerFlipLeaf(clamped > currentSpread ? 'next' : 'prev');
+      }
+
+      currentSpread = clamped;
+      spreadsTrack.style.transform = `translateX(-${currentSpread * 100}%)`;
+      spreadIndicator.textContent = `Spread ${currentSpread + 1} / ${totalSpreads}`;
+      prevBtn.disabled = currentSpread === 0;
+      nextBtn.disabled = currentSpread === totalSpreads - 1;
+
+      dots.forEach((d, idx) => d.classList.toggle('active', idx === currentSpread));
+      navTabs.forEach((t, idx) => t.classList.toggle('active', idx === currentSpread));
+    }
+
+    prevBtn.addEventListener('click', () => goToSpread(currentSpread - 1, true));
+    nextBtn.addEventListener('click', () => goToSpread(currentSpread + 1, true));
+    dots.forEach((dot) => dot.addEventListener('click', () => goToSpread(Number(dot.dataset.spread), true)));
+    navTabs.forEach((tab) => tab.addEventListener('click', () => goToSpread(Number(tab.dataset.spread), true)));
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') goToSpread(currentSpread + 1, true);
+      if (e.key === 'ArrowLeft') goToSpread(currentSpread - 1, true);
+    });
+
+    let wheelLock = false;
+    bookViewport.addEventListener('wheel', (e) => {
+      const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+      if (Math.abs(delta) < 18) return;
+      e.preventDefault();
+      if (wheelLock) return;
+      wheelLock = true;
+      if (delta > 0) goToSpread(currentSpread + 1, true);
+      else goToSpread(currentSpread - 1, true);
+      setTimeout(() => { wheelLock = false; }, 520);
+    }, { passive: false });
+
+    let dragStartX = 0;
+    let isDragging = false;
+
+    bookViewport.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('a, button, .page')) return;
+      isDragging = true;
+      dragStartX = e.clientX;
+      bookViewport.classList.add('dragging');
+    });
+
+    window.addEventListener('pointerup', (e) => {
+      if (!isDragging) return;
+      isDragging = false;
+      bookViewport.classList.remove('dragging');
+      const diffX = e.clientX - dragStartX;
+      if (diffX < -75) goToSpread(currentSpread + 1, true);
+      else if (diffX > 75) goToSpread(currentSpread - 1, true);
+    });
+
+    // 5. Tech Stack Filter
+    const filterButtons = document.querySelectorAll('.filter-pill');
+    const stackCards = document.querySelectorAll('.stack-card');
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        stackCards.forEach((card) => {
+          card.classList.toggle('hidden-item', filter !== 'all' && card.dataset.cat !== filter);
+        });
+      });
+    });
+
+    // 6. Live GitHub Data Fetch
+    const langColors = {
+      PHP: '#777bb4',
+      JavaScript: '#f7df1e',
+      TypeScript: '#3178c6',
+      Python: '#3776ab',
+      Dart: '#00b4ab',
+      HTML: '#e34c26',
+      CSS: '#563d7c',
+      Shell: '#89e051'
+    };
+
+    const syncBtn = document.getElementById('syncGitHubBtn');
+    const syncIcon = document.getElementById('syncIcon');
+    const apiSourceLabel = document.getElementById('apiSourceLabel');
+
+    async function loadGitHubProfile() {
+      syncIcon.style.transition = 'transform 0.6s ease';
+      syncIcon.style.transform = 'rotate(360deg)';
+      setTimeout(() => { syncIcon.style.transform = 'rotate(0deg)'; }, 650);
+
+      try {
+        const [userRes, reposRes] = await Promise.all([
+          fetch('https://api.github.com/users/AsyrafRF'),
+          fetch('https://api.github.com/users/AsyrafRF/repos?per_page=100&sort=updated')
+        ]);
+
+        if (!userRes.ok || !reposRes.ok) throw new Error(`HTTP ${userRes.status}`);
+
+        const user = await userRes.json();
+        const repos = await reposRes.json();
+
+        document.getElementById('ghName').textContent = user.name || 'Asyraf Rais Fadhil';
+        document.getElementById('ghLoginBadge').textContent = `@${user.login || 'AsyrafRF'}`;
+        if (user.location) document.getElementById('ghLocation').textContent = user.location;
+        if (user.html_url) {
+          document.getElementById('ghProfileLink').href = user.html_url;
+          document.getElementById('ghProfileLink').textContent = user.html_url;
+        }
+
+        const totalStars = repos.reduce((acc, r) => acc + (r.stargazers_count || 0), 0);
+        document.getElementById('statRepos').textContent = user.public_repos ?? repos.length;
+        document.getElementById('statFollowers').textContent = user.followers ?? 0;
+        document.getElementById('statStars').textContent = totalStars;
+
+        const counts = {};
+        repos.forEach((r) => {
+          if (r.language) counts[r.language] = (counts[r.language] || 0) + 1;
+        });
+
+        const sortedLangs = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 6);
+        const langBar = document.getElementById('langBar');
+        const langLegend = document.getElementById('langLegend');
+        langBar.innerHTML = '';
+        langLegend.innerHTML = '';
+
+        const totalLangRepos = sortedLangs.reduce((s, [, c]) => s + c, 0) || 1;
+        sortedLangs.forEach(([lang, count]) => {
+          const pct = ((count / totalLangRepos) * 100).toFixed(1);
+          const color = langColors[lang] || '#0284c7';
+
+          const seg = document.createElement('div');
+          seg.style.width = `${pct}%`;
+          seg.style.backgroundColor = color;
+          seg.title = `${lang}: ${pct}%`;
+          langBar.appendChild(seg);
+
+          const item = document.createElement('span');
+          item.innerHTML = `<i class="lang-dot" style="background:${color}"></i>${lang} (${pct}%)`;
+          langLegend.appendChild(item);
+        });
+
+        const topRepos = [...repos]
+          .sort((a, b) => (b.stargazers_count - a.stargazers_count) || (new Date(b.updated_at) - new Date(a.updated_at)))
+          .slice(0, 3);
+
+        const repoList = document.getElementById('repoList');
+        repoList.innerHTML = topRepos.map(repo => `
+          <a class="repo-card" href="${repo.html_url}" target="_blank" rel="noopener">
+            <div class="repo-top">
+              <span class="repo-name"><iconify-icon icon="lucide:git-branch" width="14"></iconify-icon> ${repo.name}</span>
+              <span class="font-mono-tech" style="font-size:0.72rem;color:var(--ink-muted)">
+                <iconify-icon icon="lucide:star" width="12"></iconify-icon> ${repo.stargazers_count}
+              </span>
+            </div>
+            <p class="repo-desc">${repo.description || 'Repositori proyek perangkat lunak / akademik pada akun AsyrafRF.'}</p>
+            <div class="repo-meta">
+              <span>${repo.language || 'Multi-stack'}</span>
+              <span>Update: ${new Date(repo.updated_at).toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' })}</span>
+            </div>
+          </a>
+        `).join('');
+
+        apiSourceLabel.textContent = 'Live · GitHub REST API';
+      } catch (err) {
+        apiSourceLabel.textContent = 'Fallback · GitHub Profile';
+        document.getElementById('statRepos').textContent = 'Public';
+        document.getElementById('statFollowers').textContent = 'Active';
+        document.getElementById('statStars').textContent = 'Open';
+        document.getElementById('langLegend').innerHTML = '<span>PHP · Python · JavaScript · Dart</span>';
+        document.getElementById('repoList').innerHTML = `
+          <a class="repo-card" href="https://github.com/AsyrafRF?tab=repositories" target="_blank" rel="noopener">
+            <div class="repo-top">
+              <span class="repo-name"><iconify-icon icon="lucide:external-link" width="14"></iconify-icon> github.com/AsyrafRF</span>
+            </div>
+            <p class="repo-desc">Buka daftar repositori publik langsung di GitHub.</p>
+          </a>
+        `;
+      }
+    }
+
+    syncBtn.addEventListener('click', loadGitHubProfile);
+    loadGitHubProfile();
+  </script>
+</body>
+</html>
