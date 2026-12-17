@@ -190,29 +190,17 @@
               <span>Lihat Portofolio</span>
             </a>
 
-            <!-- Ganti halo@asrafa.my.id dengan email aktif Anda -->
-            <a
-              href="mailto:halo@asrafa.my.id?subject=Diskusi%20Proyek%20%2F%20Freelance%20%E2%80%94%20AsyrafRF"
-              class="inline-flex items-center gap-1.5 bg-transparent hover:bg-bw-surfaceHover text-zinc-200 hover:text-white border border-bw-border hover:border-bw-borderStrong font-mono text-xs px-3 py-2 rounded-lg transition"
+            <button
+              type="button"
+              id="open-contact-btn"
+              onclick="openContactModal()"
+              class="inline-flex items-center gap-1.5 bg-transparent hover:bg-bw-surfaceHover text-zinc-200 hover:text-white border border-bw-border hover:border-bw-borderStrong font-mono text-xs px-3.5 py-2 rounded-lg transition cursor-pointer"
             >
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
               </svg>
-              <span>Email</span>
-            </a>
-
-            <!-- Ganti 6281234567890 dengan nomor WhatsApp format internasional tanpa '+' -->
-            <a
-              href="https://wa.me/6281234567890?text=Halo%20Asyraf%2C%20saya%20ingin%20berdiskusi%20terkait%20proyek%20atau%20kolaborasi."
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center gap-1.5 bg-transparent hover:bg-bw-surfaceHover text-zinc-200 hover:text-white border border-bw-border hover:border-bw-borderStrong font-mono text-xs px-3 py-2 rounded-lg transition"
-            >
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
-              </svg>
-              <span>WhatsApp</span>
-            </a>
+              <span>Kontak Cepat</span>
+            </button>
 
             <button
               type="button"
@@ -596,6 +584,124 @@
 
   </main>
 
+  <!-- Quick Contact Modal -->
+  <div
+    id="contact-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="contact-modal-title"
+    onclick="handleBackdropClick(event)"
+    class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4"
+  >
+    <div class="w-full max-w-lg border border-bw-borderStrong bg-bw-surface rounded-2xl p-6 shadow-2xl">
+      <div class="flex items-start justify-between gap-4 pb-4 border-b border-bw-border">
+        <div>
+          <span class="font-mono text-[11px] uppercase tracking-widest text-bw-muted">Direct Message</span>
+          <h2 id="contact-modal-title" class="font-display text-xl font-bold text-white mt-0.5">
+            Kontak Cepat AsyrafRF
+          </h2>
+        </div>
+        <button
+          type="button"
+          onclick="closeContactModal()"
+          aria-label="Tutup modal kontak"
+          class="text-bw-muted hover:text-white border border-bw-border hover:border-bw-borderStrong rounded-lg p-1.5 transition cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Direct Copy Rows (Ganti email & nomor WA sesuai data aktif Anda) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-4">
+        <div class="border border-bw-border bg-bw-bg rounded-xl p-3 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <span class="font-mono text-[10px] uppercase text-bw-subtle block">Email</span>
+            <span id="contact-email-text" class="font-mono text-xs text-zinc-200 truncate block">halo@asrafa.my.id</span>
+          </div>
+          <button
+            type="button"
+            onclick="copyContactValue('halo@asrafa.my.id', 'copy-email-label')"
+            class="shrink-0 font-mono text-[11px] px-2.5 py-1 rounded border border-bw-border hover:border-white text-bw-muted hover:text-white transition cursor-pointer"
+          >
+            <span id="copy-email-label">Salin</span>
+          </button>
+        </div>
+
+        <div class="border border-bw-border bg-bw-bg rounded-xl p-3 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <span class="font-mono text-[10px] uppercase text-bw-subtle block">WhatsApp</span>
+            <span class="font-mono text-xs text-zinc-200 truncate block">+62 812-3456-7890</span>
+          </div>
+          <button
+            type="button"
+            onclick="copyContactValue('+6281234567890', 'copy-wa-label')"
+            class="shrink-0 font-mono text-[11px] px-2.5 py-1 rounded border border-bw-border hover:border-white text-bw-muted hover:text-white transition cursor-pointer"
+          >
+            <span id="copy-wa-label">Salin</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Message Form -->
+      <form id="quick-contact-form" class="mt-4 space-y-3" onsubmit="event.preventDefault(); sendViaWhatsApp();">
+        <div>
+          <label for="sender-name" class="block font-mono text-xs text-bw-muted mb-1">Nama Anda</label>
+          <input
+            id="sender-name"
+            type="text"
+            required
+            placeholder="Contoh: Budi Santoso"
+            class="w-full bg-bw-bg border border-bw-border focus:border-white rounded-lg px-3 py-2 text-xs sm:text-sm text-white placeholder:text-bw-subtle outline-none transition"
+          />
+        </div>
+
+        <div>
+          <label for="message-topic" class="block font-mono text-xs text-bw-muted mb-1">Keperluan</label>
+          <select
+            id="message-topic"
+            class="w-full bg-bw-bg border border-bw-border focus:border-white rounded-lg px-3 py-2 text-xs sm:text-sm text-white outline-none transition"
+          >
+            <option value="Freelance / Proyek Web">Freelance / Proyek Web</option>
+            <option value="Kolaborasi Produk">Kolaborasi Produk</option>
+            <option value="Pertanyaan Teknis">Pertanyaan Teknis</option>
+            <option value="Lainnya">Lainnya</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="message-body" class="block font-mono text-xs text-bw-muted mb-1">Pesan</label>
+          <textarea
+            id="message-body"
+            rows="3"
+            required
+            placeholder="Tuliskan ringkasan kebutuhan atau pesan Anda..."
+            class="w-full bg-bw-bg border border-bw-border focus:border-white rounded-lg px-3 py-2 text-xs sm:text-sm text-white placeholder:text-bw-subtle outline-none transition resize-none"
+          ></textarea>
+        </div>
+
+        <p id="form-feedback" class="hidden font-mono text-xs text-zinc-300"></p>
+
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-2 pt-2">
+          <button
+            type="button"
+            onclick="sendViaEmail()"
+            class="inline-flex items-center justify-center gap-1.5 bg-transparent hover:bg-bw-surfaceHover text-white border border-bw-borderStrong font-mono text-xs px-4 py-2.5 rounded-lg transition cursor-pointer"
+          >
+            <span>Kirim via Email</span>
+          </button>
+          <button
+            type="submit"
+            class="inline-flex items-center justify-center gap-1.5 bg-white hover:bg-zinc-200 text-black font-medium text-xs sm:text-sm px-4 py-2.5 rounded-lg transition cursor-pointer"
+          >
+            <span>Kirim via WhatsApp</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- Footer -->
   <footer class="border-t border-bw-border/80 bg-bw-bg py-6">
     <div class="max-w-4xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-mono text-bw-subtle">
@@ -613,12 +719,20 @@
   </footer>
 
   <script>
+    const CONTACT_EMAIL = 'halo@asrafa.my.id';
+    const CONTACT_WHATSAPP = '6281234567890'; // Ganti dengan nomor WA format internasional tanpa '+'
+
     document.getElementById('year').textContent = new Date().getFullYear();
 
     const filterButtons = document.querySelectorAll('.filter-btn');
     const sections = document.querySelectorAll('#directory-container > section');
     const searchInput = document.getElementById('search-input');
     const emptyState = document.getElementById('empty-state');
+    const contactModal = document.getElementById('contact-modal');
+    const senderNameInput = document.getElementById('sender-name');
+    const messageTopicSelect = document.getElementById('message-topic');
+    const messageBodyInput = document.getElementById('message-body');
+    const formFeedback = document.getElementById('form-feedback');
 
     let activeCategory = 'all';
 
@@ -674,9 +788,92 @@
 
     searchInput.addEventListener('input', applyFilters);
 
+    function openContactModal() {
+      formFeedback.classList.add('hidden');
+      contactModal.classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+      senderNameInput.focus();
+    }
+
+    function closeContactModal() {
+      contactModal.classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    function handleBackdropClick(event) {
+      if (event.target === contactModal) {
+        closeContactModal();
+      }
+    }
+
+    function getFormattedMessage() {
+      const name = senderNameInput.value.trim();
+      const topic = messageTopicSelect.value;
+      const body = messageBodyInput.value.trim();
+
+      if (!name || !body) {
+        formFeedback.textContent = 'Lengkapi nama dan pesan terlebih dahulu.';
+        formFeedback.classList.remove('hidden');
+        return null;
+      }
+
+      formFeedback.classList.add('hidden');
+      return {
+        name,
+        topic,
+        body,
+        text: `Halo Asyraf, saya ${name}.\nTopik: ${topic}\n\n${body}`,
+      };
+    }
+
+    function sendViaWhatsApp() {
+      const payload = getFormattedMessage();
+      if (!payload) return;
+      const waUrl = `https://wa.me/${CONTACT_WHATSAPP}?text=${encodeURIComponent(payload.text)}`;
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+    }
+
+    function sendViaEmail() {
+      const payload = getFormattedMessage();
+      if (!payload) return;
+      const subject = `[${payload.topic}] Pesan dari ${payload.name}`;
+      const mailtoUrl = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(payload.text)}`;
+      window.location.href = mailtoUrl;
+    }
+
+    function copyTextWithFeedback(value, labelEl) {
+      const showFeedback = (text) => {
+        const prev = labelEl.textContent;
+        labelEl.textContent = text;
+        setTimeout(() => {
+          labelEl.textContent = prev;
+        }, 1800);
+      };
+
+      if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(value)
+          .then(() => showFeedback('Tersalin!'))
+          .catch(() => showFeedback('Siap'));
+      } else {
+        showFeedback('Siap');
+      }
+    }
+
+    function copyContactValue(value, labelId) {
+      const labelEl = document.getElementById(labelId);
+      if (labelEl) {
+        copyTextWithFeedback(value, labelEl);
+      }
+    }
+
     document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !contactModal.classList.contains('hidden')) {
+        closeContactModal();
+        return;
+      }
+
       const tag = document.activeElement?.tagName;
-      const isTyping = tag === 'INPUT' || tag === 'TEXTAREA';
+      const isTyping = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
 
       if (e.key === '/' && !isTyping && !e.metaKey && !e.ctrlKey && !e.altKey) {
         e.preventDefault();
@@ -700,21 +897,7 @@
         ? window.location.href
         : 'https://asyrafrf.github.io/asyrafrf';
       const label = document.getElementById('copy-label');
-      const showFeedback = (text) => {
-        const prev = label.textContent;
-        label.textContent = text;
-        setTimeout(() => {
-          label.textContent = prev;
-        }, 1800);
-      };
-
-      if (navigator.clipboard?.writeText) {
-        navigator.clipboard.writeText(urlToCopy)
-          .then(() => showFeedback('Tersalin!'))
-          .catch(() => showFeedback('Siap'));
-      } else {
-        showFeedback('Siap');
-      }
+      copyTextWithFeedback(urlToCopy, label);
     }
   </script>
 </body>
