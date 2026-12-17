@@ -1,0 +1,9 @@
+{
+  "name": "asyrafrf-portal",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "validate": "node scripts/validate-links.mjs"
+  }
+}
