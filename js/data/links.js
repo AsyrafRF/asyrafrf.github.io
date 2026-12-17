@@ -16,9 +16,9 @@ export const PROFILE_DATA = {
 };
 
 export const CONTACT_DATA = {
-  email: 'halo@asrafa.my.id',
-  whatsappNumber: '6281234567890', // Ganti dengan nomor WA format internasional tanpa '+'
-  whatsappDisplay: '+62 812-3456-7890',
+  email: 'asrafrf@gmail.com',
+  whatsappNumber: '6282172437617', // Ganti dengan nomor WA format internasional tanpa '+'
+  whatsappDisplay: '+62 821-7243-7617',
 };
 
 export const FILTER_CATEGORIES = [
