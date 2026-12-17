@@ -59,7 +59,11 @@ npm run validate
 * `/` — Fokus ke kolom pencarian tautan.
 * `Esc` — Menutup modal kontak cepat jika terbuka, atau mereset dan keluar dari kolom pencarian.
 
-## Lisensi
+---
 
-Proyek ini digunakan untuk kebutuhan profil dan portofolio pribadi **AsyrafRF**.
+## Lisensi & Catatan
 
+Dirancang dan dikelola oleh **Asyraf Rais Fadhil (@asyrafrf)**. Seluruh merek, nama produk, dan tautan eksternal milik masing-masing pemiliknya.
+
+* **Portal:** [asrafa.my.id](https://asrafa.my.id/) · [GitHub](https://github.com/asyrafrf) · [Portofolio](https://asyrafrf.github.io/portofolio)
+* **Lisensi:** Hak cipta © AsyrafRF. Silakan jadikan referensi struktur atau gaya antarmuka; gunakan identitas dan aset pribadi Anda sendiri saat melakukan *fork*.
