@@ -1,0 +1,42 @@
+body {
+  background-color: #09090b;
+  color: #fafafa;
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.05), transparent 55%),
+    radial-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+  background-size: 100% 100%, 24px 24px;
+}
+
+.link-card {
+  transition:
+    transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 180ms ease,
+    background-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.link-card:hover {
+  transform: translateY(-2px);
+  border-color: #fafafa;
+  background-color: #18181d;
+  box-shadow: 0 10px 25px -12px rgba(0, 0, 0, 0.8);
+}
+
+.link-card:hover .arrow-icon {
+  transform: translate(3px, -3px);
+  color: #fafafa;
+}
+
+.arrow-icon {
+  transition: transform 180ms ease, color 180ms ease;
+}
+
+.avatar-bw {
+  filter: grayscale(100%) contrast(1.08);
+  transition: filter 250ms ease, transform 250ms ease;
+}
+
+.avatar-bw:hover {
+  filter: grayscale(100%) contrast(1.18);
+  transform: scale(1.03);
+}
