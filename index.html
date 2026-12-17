@@ -4,13 +4,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AsyrafRF — Software Engineer Portal</title>
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon.ico">
-  <meta name="description" content="Portal utama profil pribadi AsyrafRF (Asyraf Rais Fadhil) — Software Engineer. Akses personal website, GitHub, portofolio, studio, dan media sosial." />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon.ico" />
+  <meta
+    name="description"
+    content="Portal utama profil pribadi AsyrafRF (Asyraf Rais Fadhil) — Software Engineer. Akses personal website, GitHub, portofolio, produk, studio, dan media sosial."
+  />
 
-  <!-- Fonts: Space Grotesk & Plus Jakarta Sans + JetBrains Mono -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <!-- Fonts: Space Grotesk, Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -33,31 +39,36 @@
               ink: '#fafafa',
               muted: '#a1a1aa',
               subtle: '#71717a',
-            }
-          }
-        }
-      }
-    }
+            },
+          },
+        },
+      },
+    };
   </script>
 
   <style>
     body {
       background-color: #09090b;
       color: #fafafa;
-      background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
-      background-size: 24px 24px;
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.05), transparent 55%),
+        radial-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+      background-size: 100% 100%, 24px 24px;
     }
 
     .link-card {
-      transition: transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
-                  border-color 180ms ease,
-                  background-color 180ms ease;
+      transition:
+        transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
+        border-color 180ms ease,
+        background-color 180ms ease,
+        box-shadow 180ms ease;
     }
 
     .link-card:hover {
       transform: translateY(-2px);
       border-color: #fafafa;
       background-color: #18181d;
+      box-shadow: 0 10px 25px -12px rgba(0, 0, 0, 0.8);
     }
 
     .link-card:hover .arrow-icon {
@@ -80,12 +91,12 @@
     }
   </style>
 </head>
-<body class="min-h-screen antialiased selection:bg-white selection:text-black">
+<body class="min-h-screen antialiased selection:bg-white selection:text-black flex flex-col">
 
   <!-- Top Minimalist Bar -->
   <header class="border-b border-bw-border/80 bg-bw-bg/85 backdrop-blur-md sticky top-0 z-30">
     <div class="max-w-4xl mx-auto px-5 sm:px-8 h-14 flex items-center justify-between">
-      <a href="#" class="flex items-center gap-2.5 group">
+      <a href="#" class="flex items-center gap-2.5 group focus:outline-none">
         <img
           src="https://github.com/asyrafrf.png"
           alt="Logo AsyrafRF"
@@ -109,12 +120,12 @@
     </div>
   </header>
 
-  <main class="max-w-4xl mx-auto px-5 sm:px-8 pt-10 pb-20">
+  <main class="flex-1 max-w-4xl w-full mx-auto px-5 sm:px-8 pt-10 pb-20">
 
     <!-- Hero Profile Section -->
     <section class="border border-bw-border bg-bw-surface rounded-2xl p-6 sm:p-8 mb-8">
       <div class="flex flex-col sm:flex-row sm:items-center gap-6">
-        <!-- Photo Profile & Logo -->
+        <!-- Photo Profile & Badge -->
         <div class="relative shrink-0 self-start sm:self-center">
           <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl overflow-hidden border border-bw-borderStrong bg-black">
             <img
@@ -134,11 +145,9 @@
 
         <!-- Identity & Bio -->
         <div class="flex-1 min-w-0">
-          <div class="flex flex-wrap items-center gap-2 mb-1.5">
-            <span class="font-mono text-xs uppercase tracking-widest text-bw-muted">
-              Personal Hub &amp; Index
-            </span>
-          </div>
+          <span class="inline-block font-mono text-xs uppercase tracking-widest text-bw-muted mb-1.5">
+            Personal Hub &amp; Index
+          </span>
           <h1 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-white">
             AsyrafRF
           </h1>
@@ -146,7 +155,7 @@
             Asyraf Rais Fadhil &mdash; Software Engineer
           </p>
           <p class="text-sm sm:text-[15px] text-zinc-300 leading-relaxed mt-3 max-w-2xl">
-            Portal terpusat untuk mengakses situs pribadi, repositori kode, portofolio proyek, studio independen, serta kanal konten dan media sosial resmi.
+            Portal terpusat untuk mengakses situs pribadi, repositori kode, portofolio proyek, produk yang dikelola, studio independen, serta kanal konten dan media sosial resmi.
           </p>
 
           <!-- Quick Action Buttons -->
@@ -158,7 +167,7 @@
               class="inline-flex items-center gap-2 bg-white text-black hover:bg-zinc-200 font-medium text-xs sm:text-sm px-4 py-2 rounded-lg transition"
             >
               <span>Personal Website</span>
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H7M17 7v10" />
               </svg>
             </a>
@@ -173,10 +182,10 @@
             <button
               type="button"
               id="copy-portal-btn"
-              onclick="copyPortalLink(this)"
+              onclick="copyPortalLink()"
               class="inline-flex items-center gap-1.5 font-mono text-xs text-bw-muted hover:text-white border border-bw-border hover:border-bw-borderStrong px-3 py-2 rounded-lg transition cursor-pointer"
             >
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
               </svg>
               <span id="copy-label">Salin Tautan</span>
@@ -189,11 +198,14 @@
     <!-- Filter & Search Bar -->
     <section class="mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
       <div class="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Filter kategori tautan">
-        <button data-filter="all" class="filter-btn active-filter px-3 py-1.5 rounded-lg text-xs font-mono bg-white text-black font-medium cursor-pointer transition">
-          Semua (10)
+        <button data-filter="all" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-mono bg-white text-black font-medium cursor-pointer transition">
+          Semua (12)
         </button>
         <button data-filter="core" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-mono bg-bw-surface text-bw-muted hover:text-white border border-bw-border cursor-pointer transition">
           Web &amp; Kode
+        </button>
+        <button data-filter="product" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-mono bg-bw-surface text-bw-muted hover:text-white border border-bw-border cursor-pointer transition">
+          Produk
         </button>
         <button data-filter="studio" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-mono bg-bw-surface text-bw-muted hover:text-white border border-bw-border cursor-pointer transition">
           Studio
@@ -206,8 +218,9 @@
       <div class="relative w-full sm:w-64">
         <input
           id="search-input"
-          type="text"
-          placeholder="Cari tautan atau platform..."
+          type="search"
+          placeholder="Cari tautan... (tekan /)"
+          aria-label="Cari tautan atau platform"
           class="w-full bg-bw-surface border border-bw-border focus:border-white rounded-lg px-3.5 py-1.5 text-xs sm:text-sm text-white placeholder:text-bw-subtle outline-none transition"
         />
       </div>
@@ -216,7 +229,7 @@
     <!-- Directory Sections -->
     <div id="directory-container" class="space-y-9">
 
-      <!-- Group 1: Web Utama & Engineering -->
+      <!-- Group 01: Web Utama & Engineering -->
       <section data-category="core">
         <div class="flex items-center justify-between mb-3.5">
           <h2 class="font-display text-sm font-semibold uppercase tracking-wider text-bw-muted">
@@ -226,7 +239,6 @@
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-          <!-- Personal Website -->
           <a
             href="https://asrafa.my.id/"
             target="_blank"
@@ -235,23 +247,22 @@
             class="link-card group block border border-bw-border bg-bw-surface rounded-xl p-4"
           >
             <div class="flex items-start justify-between gap-3">
-              <div>
+              <div class="min-w-0">
                 <div class="flex items-center gap-2">
                   <span class="font-mono text-[11px] px-1.5 py-0.5 rounded bg-white text-black font-semibold">WEB</span>
-                  <h3 class="font-display font-semibold text-base text-white">Personal Website</h3>
+                  <h3 class="font-display font-semibold text-base text-white truncate">Personal Website</h3>
                 </div>
                 <p class="text-xs text-bw-muted mt-1">Halaman profil personal dan tautan utama Asyraf.</p>
                 <p class="font-mono text-xs text-zinc-400 mt-2.5 truncate">https://asrafa.my.id</p>
               </div>
               <span class="arrow-icon text-bw-subtle shrink-0 mt-0.5">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H7M17 7v10" />
                 </svg>
               </span>
             </div>
           </a>
 
-          <!-- GitHub Account -->
           <a
             href="https://github.com/asyrafrf"
             target="_blank"
@@ -260,23 +271,22 @@
             class="link-card group block border border-bw-border bg-bw-surface rounded-xl p-4"
           >
             <div class="flex items-start justify-between gap-3">
-              <div>
+              <div class="min-w-0">
                 <div class="flex items-center gap-2">
                   <span class="font-mono text-[11px] px-1.5 py-0.5 rounded border border-bw-borderStrong text-zinc-200">GIT</span>
-                  <h3 class="font-display font-semibold text-base text-white">GitHub Account</h3>
+                  <h3 class="font-display font-semibold text-base text-white truncate">GitHub Account</h3>
                 </div>
                 <p class="text-xs text-bw-muted mt-1">Akun GitHub, repositori kode, dan aktivitas pengembangan.</p>
                 <p class="font-mono text-xs text-zinc-400 mt-2.5 truncate">https://github.com/asyrafrf</p>
               </div>
               <span class="arrow-icon text-bw-subtle shrink-0 mt-0.5">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H7M17 7v10" />
                 </svg>
               </span>
             </div>
           </a>
 
-          <!-- GitHub Profile Web -->
           <a
             href="https://asyrafrf.github.io/AsyrafRF"
             target="_blank"
@@ -285,23 +295,22 @@
             class="link-card group block border border-bw-border bg-bw-surface rounded-xl p-4"
           >
             <div class="flex items-start justify-between gap-3">
-              <div>
+              <div class="min-w-0">
                 <div class="flex items-center gap-2">
                   <span class="font-mono text-[11px] px-1.5 py-0.5 rounded border border-bw-borderStrong text-zinc-200">PAGES</span>
-                  <h3 class="font-display font-semibold text-base text-white">Web Profil GitHub</h3>
+                  <h3 class="font-display font-semibold text-base text-white truncate">Web Profil GitHub</h3>
                 </div>
                 <p class="text-xs text-bw-muted mt-1">Situs profil berbasis GitHub Pages milik AsyrafRF.</p>
                 <p class="font-mono text-xs text-zinc-400 mt-2.5 truncate">https://asyrafrf.github.io/AsyrafRF</p>
               </div>
               <span class="arrow-icon text-bw-subtle shrink-0 mt-0.5">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H7M17 7v10" />
                 </svg>
               </span>
             </div>
           </a>
 
-          <!-- Portfolio Web -->
           <a
             href="https://asyrafrf.github.io/portofolio"
             target="_blank"
@@ -310,16 +319,16 @@
             class="link-card group block border border-bw-border bg-bw-surface rounded-xl p-4"
           >
             <div class="flex items-start justify-between gap-3">
-              <div>
+              <div class="min-w-0">
                 <div class="flex items-center gap-2">
                   <span class="font-mono text-[11px] px-1.5 py-0.5 rounded border border-bw-borderStrong text-zinc-200">CASE</span>
-                  <h3 class="font-display font-semibold text-base text-white">Web Portofolio</h3>
+                  <h3 class="font-display font-semibold text-base text-white truncate">Web Portofolio</h3>
                 </div>
                 <p class="text-xs text-bw-muted mt-1">Kumpulan proyek, studi kasus, dan hasil kerja rekayasa perangkat lunak.</p>
                 <p class="font-mono text-xs text-zinc-400 mt-2.5 truncate">https://asyrafrf.github.io/portofolio</p>
               </div>
               <span class="arrow-icon text-bw-subtle shrink-0 mt-0.5">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H7M17 7v10" />
                 </svg>
               </span>
@@ -328,24 +337,84 @@
         </div>
       </section>
 
-      <!-- Group 2: Studio Independen -->
+      <!-- Group 02: Produk & Platform Dikelola -->
+      <section data-category="product">
+        <div class="flex items-center justify-between mb-3.5">
+          <h2 class="font-display text-sm font-semibold uppercase tracking-wider text-bw-muted">
+            02 / Produk &amp; Platform Dikelola
+          </h2>
+          <span class="font-mono text-[11px] text-bw-subtle">2 TAUTAN</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          <a
+            href="https://zis.masjidannur.or.id/"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-search="sizisnur zis masjid an-nur layanan komunitas produk"
+            class="link-card group block border border-bw-border bg-bw-surface rounded-xl p-4"
+          >
+            <div class="flex items-start justify-between gap-3">
+              <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                  <span class="font-mono text-[11px] px-1.5 py-0.5 rounded border border-bw-borderStrong text-zinc-200">ZIS</span>
+                  <h3 class="font-display font-semibold text-base text-white truncate">SiZisNur</h3>
+                </div>
+                <p class="text-xs text-bw-muted mt-1">Layanan ZIS terintegrasi untuk masjid dan komunitas dari Yayasan Masjid An-Nur.</p>
+                <p class="font-mono text-xs text-zinc-400 mt-2.5 truncate">https://zis.masjidannur.or.id</p>
+              </div>
+              <span class="arrow-icon text-bw-subtle shrink-0 mt-0.5">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H7M17 7v10" />
+                </svg>
+              </span>
+            </div>
+          </a>
+
+          <a
+            href="https://moneymate.id/"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-search="moneymate id fintech personal finance keuangan produk"
+            class="link-card group block border border-bw-border bg-bw-surface rounded-xl p-4"
+          >
+            <div class="flex items-start justify-between gap-3">
+              <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                  <span class="font-mono text-[11px] px-1.5 py-0.5 rounded border border-bw-borderStrong text-zinc-200">FINTECH</span>
+                  <h3 class="font-display font-semibold text-base text-white truncate">MoneyMate ID</h3>
+                </div>
+                <p class="text-xs text-bw-muted mt-1">Platform Personal Finance Management interaktif untuk membangun kebiasaan finansial yang sehat.</p>
+                <p class="font-mono text-xs text-zinc-400 mt-2.5 truncate">https://moneymate.id</p>
+              </div>
+              <span class="arrow-icon text-bw-subtle shrink-0 mt-0.5">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H7M17 7v10" />
+                </svg>
+              </span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Group 03: Studio Independen -->
       <section data-category="studio">
         <div class="flex items-center justify-between mb-3.5">
           <h2 class="font-display text-sm font-semibold uppercase tracking-wider text-bw-muted">
-            02 / Studio Independen
+            03 / Studio Independen
           </h2>
           <span class="font-mono text-[11px] text-bw-subtle">1 TAUTAN</span>
         </div>
 
         <a
-          href="#"
+          href="https://sroftstudio.com"
           target="_blank"
           rel="noopener noreferrer"
-          data-search="sroftstudio studio independen"
+          data-search="sroftstudio studio independen produk digital"
           class="link-card group block border border-bw-border bg-bw-surface rounded-xl p-5"
         >
           <div class="flex items-start justify-between gap-4">
-            <div>
+            <div class="min-w-0">
               <div class="flex items-center gap-2">
                 <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-white text-black font-semibold">STUDIO</span>
                 <h3 class="font-display font-semibold text-base sm:text-lg text-white">SroftStudio</h3>
@@ -353,10 +422,10 @@
               <p class="text-xs sm:text-sm text-bw-muted mt-1">
                 Studio independen yang dikelola secara mandiri untuk pengembangan produk, eksperimen, dan layanan digital.
               </p>
-              <p class="font-mono text-xs text-zinc-400 mt-3">https://sroftstudio.com</p>
+              <p class="font-mono text-xs text-zinc-400 mt-3 truncate">https://sroftstudio.com</p>
             </div>
             <span class="arrow-icon text-bw-subtle shrink-0 mt-1">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H7M17 7v10" />
               </svg>
             </span>
@@ -364,17 +433,16 @@
         </a>
       </section>
 
-      <!-- Group 3: Media Sosial & Jaringan Profesional -->
+      <!-- Group 04: Media Sosial & Jaringan Profesional -->
       <section data-category="social">
         <div class="flex items-center justify-between mb-3.5">
           <h2 class="font-display text-sm font-semibold uppercase tracking-wider text-bw-muted">
-            03 / Media Sosial &amp; Jaringan Profesional
+            04 / Media Sosial &amp; Jaringan Profesional
           </h2>
           <span class="font-mono text-[11px] text-bw-subtle">5 TAUTAN</span>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
-          <!-- LinkedIn -->
           <a
             href="https://www.linkedin.com/in/asyraf-rais-fadhil"
             target="_blank"
@@ -385,7 +453,7 @@
             <div class="flex items-start justify-between gap-2">
               <span class="font-mono text-[11px] px-1.5 py-0.5 rounded border border-bw-borderStrong text-zinc-200">IN</span>
               <span class="arrow-icon text-bw-subtle">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H7M17 7v10" />
                 </svg>
               </span>
@@ -395,7 +463,6 @@
             <p class="font-mono text-[11px] text-zinc-400 mt-2.5 truncate">linkedin.com/in/asyraf-rais-fadhil</p>
           </a>
 
-          <!-- YouTube -->
           <a
             href="https://www.youtube.com/@trpl4326"
             target="_blank"
@@ -406,7 +473,7 @@
             <div class="flex items-start justify-between gap-2">
               <span class="font-mono text-[11px] px-1.5 py-0.5 rounded border border-bw-borderStrong text-zinc-200">YT</span>
               <span class="arrow-icon text-bw-subtle">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H7M17 7v10" />
                 </svg>
               </span>
@@ -416,7 +483,6 @@
             <p class="font-mono text-[11px] text-zinc-400 mt-2.5 truncate">youtube.com/@trpl4326</p>
           </a>
 
-          <!-- Instagram -->
           <a
             href="https://www.instagram.com/asrafa.trpl/"
             target="_blank"
@@ -427,7 +493,7 @@
             <div class="flex items-start justify-between gap-2">
               <span class="font-mono text-[11px] px-1.5 py-0.5 rounded border border-bw-borderStrong text-zinc-200">IG</span>
               <span class="arrow-icon text-bw-subtle">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H7M17 7v10" />
                 </svg>
               </span>
@@ -437,7 +503,6 @@
             <p class="font-mono text-[11px] text-zinc-400 mt-2.5 truncate">instagram.com/asrafa.trpl</p>
           </a>
 
-          <!-- TikTok -->
           <a
             href="https://www.tiktok.com/@asrafa.trpl"
             target="_blank"
@@ -448,7 +513,7 @@
             <div class="flex items-start justify-between gap-2">
               <span class="font-mono text-[11px] px-1.5 py-0.5 rounded border border-bw-borderStrong text-zinc-200">VT</span>
               <span class="arrow-icon text-bw-subtle">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H7M17 7v10" />
                 </svg>
               </span>
@@ -458,7 +523,6 @@
             <p class="font-mono text-[11px] text-zinc-400 mt-2.5 truncate">tiktok.com/@asrafa.trpl</p>
           </a>
 
-          <!-- X / Twitter -->
           <a
             href="https://x.com/asrafatrpl"
             target="_blank"
@@ -469,7 +533,7 @@
             <div class="flex items-start justify-between gap-2">
               <span class="font-mono text-[11px] px-1.5 py-0.5 rounded border border-bw-borderStrong text-zinc-200">X</span>
               <span class="arrow-icon text-bw-subtle">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H7M17 7v10" />
                 </svg>
               </span>
@@ -505,6 +569,7 @@
           src="https://github.com/asyrafrf.png"
           alt="AsyrafRF Logo"
           class="w-4 h-4 rounded-full avatar-bw"
+          onerror="this.style.display='none'"
         />
         <span>&copy; <span id="year"></span> AsyrafRF</span>
       </div>
@@ -522,18 +587,32 @@
 
     let activeCategory = 'all';
 
+    function setFilterButtonStyle(activeBtn) {
+      filterButtons.forEach((btn) => {
+        const isSelected = btn === activeBtn;
+        btn.setAttribute('aria-selected', String(isSelected));
+        btn.classList.toggle('bg-white', isSelected);
+        btn.classList.toggle('text-black', isSelected);
+        btn.classList.toggle('font-medium', isSelected);
+        btn.classList.toggle('bg-bw-surface', !isSelected);
+        btn.classList.toggle('text-bw-muted', !isSelected);
+        btn.classList.toggle('border', !isSelected);
+        btn.classList.toggle('border-bw-border', !isSelected);
+      });
+    }
+
     function applyFilters() {
       const query = searchInput.value.trim().toLowerCase();
       let totalVisibleCards = 0;
 
-      sections.forEach(section => {
+      sections.forEach((section) => {
         const sectionCategory = section.dataset.category;
         const categoryMatches = activeCategory === 'all' || activeCategory === sectionCategory;
         const cards = section.querySelectorAll('.link-card');
         let visibleInSection = 0;
 
-        cards.forEach(card => {
-          const searchBlob = (card.textContent + ' ' + (card.dataset.search || '')).toLowerCase();
+        cards.forEach((card) => {
+          const searchBlob = `${card.textContent} ${card.dataset.search || ''}`.toLowerCase();
           const searchMatches = !query || searchBlob.includes(query);
           const show = categoryMatches && searchMatches;
 
@@ -550,31 +629,35 @@
       emptyState.classList.toggle('hidden', totalVisibleCards > 0);
     }
 
-    filterButtons.forEach(btn => {
+    filterButtons.forEach((btn) => {
       btn.addEventListener('click', () => {
         activeCategory = btn.dataset.filter;
-
-        filterButtons.forEach(b => {
-          const isSelected = b === btn;
-          b.classList.toggle('bg-white', isSelected);
-          b.classList.toggle('text-black', isSelected);
-          b.classList.toggle('font-medium', isSelected);
-          b.classList.toggle('bg-bw-surface', !isSelected);
-          b.classList.toggle('text-bw-muted', !isSelected);
-          b.classList.toggle('border', !isSelected);
-          b.classList.toggle('border-bw-border', !isSelected);
-        });
-
+        setFilterButtonStyle(btn);
         applyFilters();
       });
     });
 
     searchInput.addEventListener('input', applyFilters);
 
+    document.addEventListener('keydown', (e) => {
+      const tag = document.activeElement?.tagName;
+      const isTyping = tag === 'INPUT' || tag === 'TEXTAREA';
+
+      if (e.key === '/' && !isTyping && !e.metaKey && !e.ctrlKey && !e.altKey) {
+        e.preventDefault();
+        searchInput.focus();
+      } else if (e.key === 'Escape' && document.activeElement === searchInput) {
+        searchInput.value = '';
+        searchInput.blur();
+        applyFilters();
+      }
+    });
+
     function resetFilters() {
       searchInput.value = '';
       activeCategory = 'all';
-      filterButtons[0].click();
+      setFilterButtonStyle(filterButtons[0]);
+      applyFilters();
     }
 
     function copyPortalLink() {
@@ -582,20 +665,21 @@
         ? window.location.href
         : 'https://asyrafrf.github.io/asyrafrf';
       const label = document.getElementById('copy-label');
+      const showFeedback = (text) => {
+        const prev = label.textContent;
+        label.textContent = text;
+        setTimeout(() => {
+          label.textContent = prev;
+        }, 1800);
+      };
 
-      navigator.clipboard?.writeText(urlToCopy).then(() => {
-        const prev = label.textContent;
-        label.textContent = 'Tersalin!';
-        setTimeout(() => {
-          label.textContent = prev;
-        }, 1800);
-      }).catch(() => {
-        const prev = label.textContent;
-        label.textContent = 'Siap';
-        setTimeout(() => {
-          label.textContent = prev;
-        }, 1800);
-      });
+      if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(urlToCopy)
+          .then(() => showFeedback('Tersalin!'))
+          .catch(() => showFeedback('Siap'));
+      } else {
+        showFeedback('Siap');
+      }
     }
   </script>
 </body>
